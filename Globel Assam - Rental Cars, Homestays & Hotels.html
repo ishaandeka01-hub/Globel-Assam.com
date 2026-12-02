@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Globel Assam | Rental Cars, Homestays & Hotels in Guwahati, Assam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar for Amazon-style chatbot */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .chat-fab-pulse {
+      animation: pulseRing 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 border-4 sm:border-8 border-blue-600 min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar (Cleanly separated from main navbar) -->
+  <div class="bg-blue-700 text-white text-xs sm:text-sm py-2.5 px-4 sm:px-6 lg:px-8 border-b-2 border-blue-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2.5 md:gap-6">
+      <div class="flex items-center gap-2 text-center md:text-left">
+        <svg class="w-4 h-4 text-red-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+        </svg>
+        <span class="leading-snug">HQ: Joypur, Kharghuli, Near Don Bosco Institute, Ramchai Hills, Guwahati, Assam</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-1.5 font-semibold shrink-0">
+        <a href="tel:9707580541" class="px-2.5 py-0.5 rounded-md bg-blue-800/80 hover:bg-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>📞 9707580541</span>
+        </a>
+        <a href="tel:9402792140" class="px-2.5 py-0.5 rounded-md bg-blue-800/80 hover:bg-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>📞 9402792140</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-4 border-blue-600 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4 sm:gap-8 min-h-[5rem] py-2.5">
+        <!-- Brand Logo & Name (Protected with shrink-0 and generous right margin) -->
+        <a href="#" class="flex items-center gap-3 shrink-0 pr-2 group">
+          <div class="w-11 h-11 rounded-xl bg-blue-600 border-2 border-blue-800 flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:bg-blue-700 transition shrink-0">
+            GA
+          </div>
+          <div class="whitespace-nowrap">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-blue-700 block leading-tight">Globel Assam</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Cars • Homestays • Hotels</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Centered with ample spacing) -->
+        <nav class="hidden lg:flex items-center justify-center gap-8 font-semibold text-slate-700 flex-1 px-4">
+          <a href="#cars" class="hover:text-blue-600 transition whitespace-nowrap">Rental Cars</a>
+          <a href="#stays" class="hover:text-blue-600 transition whitespace-nowrap">Homestays & Hotels</a>
+          <a href="#community" class="hover:text-blue-600 transition whitespace-nowrap">Community Gallery & Reviews</a>
+          <a href="#location" class="hover:text-blue-600 transition whitespace-nowrap">Location & Contact</a>
+        </nav>
+
+        <!-- Header Action Button (Right-aligned with shrink-0) -->
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+          <button onclick="openBookingModal('Car Rental')" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl shadow transition text-sm whitespace-nowrap flex items-center gap-2">
+            <span>💬 Book via WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border-2 border-blue-600 text-blue-700 hover:bg-blue-50 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t-2 border-blue-600 px-4 pt-3 pb-5 space-y-3">
+      <a href="#cars" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Rental Cars</a>
+      <a href="#stays" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Homestays & Hotels</a>
+      <a href="#community" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Community Gallery & Reviews</a>
+      <a href="#location" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700">Location & Contact</a>
+      <div class="pt-2 space-y-2">
+        <button onclick="closeMobileMenu(); openBookingModal('Car Rental')" class="w-full bg-red-600 hover:bg-red-700 text-white text-center font-bold py-2.5 rounded-xl text-sm shadow">
+          💬 Book via WhatsApp
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:9707580541" class="bg-red-600 hover:bg-red-700 text-white text-center font-bold py-2.5 rounded-xl text-sm shadow">Call 9707580541</a>
+          <a href="tel:9402792140" class="bg-red-600 hover:bg-red-700 text-white text-center font-bold py-2.5 rounded-xl text-sm shadow">Call 9402792140</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow">
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative bg-gradient-to-br from-blue-50 via-white to-blue-100 border-b-4 border-blue-600 py-14 sm:py-20 px-4">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-blue-600 text-blue-700 font-bold text-xs sm:text-sm shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+            <span>Trusted Travel & Hospitality Partner in Guwahati, Assam</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
+            Explore Assam with <span class="text-blue-700">Comfort & Trust</span> – Car Rentals, Homestays & Hotels
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            Whether you need a well-maintained rental car for Guwahati airport transfers, Kaziranga safaris, Shillong & Meghalaya trips, or cozy homestays and hotels across Assam, <strong>Globel Assam</strong> makes your journey effortless.
+          </p>
+
+          <!-- Quick Red CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#cars" class="bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 text-base flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+              <span>Book a Rental Car</span>
+            </a>
+            <a href="tel:9707580541" class="bg-red-600 hover:bg-red-700 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 text-base flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>Call for Stays: 9707580541</span>
+            </a>
+          </div>
+
+          <!-- Direct Phone Badges -->
+          <div class="pt-3 flex flex-wrap items-center gap-3 text-sm text-slate-700">
+            <span class="font-semibold text-blue-800">24/7 Direct Desk:</span>
+            <a href="tel:9707580541" class="px-3 py-1 rounded-lg bg-white border-2 border-blue-600 font-bold text-blue-700 hover:bg-blue-50">9707580541</a>
+            <a href="tel:9402792140" class="px-3 py-1 rounded-lg bg-white border-2 border-blue-600 font-bold text-blue-700 hover:bg-blue-50">9402792140</a>
+          </div>
+        </div>
+
+        <!-- Hero Highlight Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b-2 border-blue-100 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Instant Dispatch</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Quick WhatsApp Booking</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs border border-blue-600">Guwahati HQ</span>
+            </div>
+            <p class="text-sm text-slate-600">
+              Select your preferred vehicle or stay requirement and send all booking details directly to our official WhatsApp desk in one click.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold">
+              <div class="p-3 rounded-xl bg-blue-50 border-2 border-blue-600 text-blue-900">
+                🚗 4 Clean AC Cars<br/><span class="text-slate-600 font-normal">Dzire, Innova, Ertiga, Crysta</span>
+              </div>
+              <div class="p-3 rounded-xl bg-blue-50 border-2 border-blue-600 text-blue-900">
+                🏡 Stays Across Assam<br/><span class="text-slate-600 font-normal">Call to book Homestays & Hotels</span>
+              </div>
+            </div>
+            <button onclick="openBookingModal('Car Rental')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition text-base">
+              Start Instant WhatsApp Booking →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RENTAL CARS FLEET & BOOKING (ONLY 4 CARS: Dzire, Toyota Innova, Ertiga, Innova Crysta) -->
+    <section id="cars" class="py-16 px-4 max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <span class="inline-block px-4 py-1 rounded-full bg-blue-100 border-2 border-blue-600 text-blue-800 font-bold text-xs uppercase tracking-wider">
+          Our Rental Fleet
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Choose Your Ride Across Assam</h2>
+        <p class="text-slate-600 text-base">
+          Well-maintained, air-conditioned vehicles driven by experienced local drivers. Click <strong>Book via WhatsApp</strong> on any car to send your trip details instantly.
+        </p>
+      </div>
+
+      <!-- 4-Car Responsive Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Car 1: Dzire -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 shadow-md hover:shadow-xl transition flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Custom SVG Car Illustration -->
+            <div class="bg-gradient-to-b from-blue-50 to-white p-6 border-b-2 border-blue-600 flex flex-col items-center justify-center relative">
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold">Sedan</span>
+              <svg class="w-36 h-24 text-blue-700" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 68L42 40C46 34 53 30 60 30H126C134 30 141 34 146 41L164 62L180 66C185 67 188 71 188 76V82C188 85 185 88 182 88H166" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M16 74V82C16 85 19 88 22 88H36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M68 88H134" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M52 58H146L134 39H62L52 58Z" fill="#DBEAFE" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="96" y1="39" x2="96" y2="58" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="52" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="52" cy="88" r="5" fill="#FFFFFF"/>
+                <circle cx="150" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="150" cy="88" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="p-5 space-y-3">
+              <h3 class="text-2xl font-extrabold text-slate-900">Dzire</h3>
+              <p class="text-sm text-slate-600">Ideal fuel-efficient sedan for Guwahati city rides, airport pickups, and solo or couple tours.</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 pt-1">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> 4 + 1 Seating Capacity</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Full Climate Control AC</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Spacious Boot for Luggage</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="openCarBooking('Dzire')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+              <span>Book via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 2: Toyota Innova -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 shadow-md hover:shadow-xl transition flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-gradient-to-b from-blue-50 to-white p-6 border-b-2 border-blue-600 flex flex-col items-center justify-center relative">
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold">MUV</span>
+              <svg class="w-36 h-24 text-blue-700" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 68L36 36C40 30 46 27 53 27H148C155 27 161 31 164 38L176 62L185 66C188 68 190 71 190 75V82C190 85 187 88 184 88H166" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M14 73V82C14 85 17 88 20 88H36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M68 88H134" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M46 56H158L148 36H56L46 56Z" fill="#DBEAFE" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="88" y1="36" x2="88" y2="56" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="124" y1="36" x2="124" y2="56" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="52" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="52" cy="88" r="5" fill="#FFFFFF"/>
+                <circle cx="150" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="150" cy="88" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="p-5 space-y-3">
+              <h3 class="text-2xl font-extrabold text-slate-900">Toyota Innova</h3>
+              <p class="text-sm text-slate-600">Trusted hill & highway performer for family road trips across Assam, Kaziranga, and Meghalaya.</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 pt-1">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> 6 / 7 + 1 Seating Capacity</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Dual Roof AC Vents</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> High Ground Clearance</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="openCarBooking('Toyota Innova')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+              <span>Book via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 3: Ertiga -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 shadow-md hover:shadow-xl transition flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-gradient-to-b from-blue-50 to-white p-6 border-b-2 border-blue-600 flex flex-col items-center justify-center relative">
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold">7-Seater</span>
+              <svg class="w-36 h-24 text-blue-700" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 68L39 38C43 32 49 29 56 29H144C151 29 157 33 160 39L173 62L184 66C187 68 189 71 189 75V82C189 85 186 88 183 88H166" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M15 74V82C15 85 18 88 21 88H36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M68 88H134" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M48 57H154L144 37H58L48 57Z" fill="#DBEAFE" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="90" y1="37" x2="90" y2="57" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="122" y1="37" x2="122" y2="57" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="52" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="52" cy="88" r="5" fill="#FFFFFF"/>
+                <circle cx="150" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="150" cy="88" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="p-5 space-y-3">
+              <h3 class="text-2xl font-extrabold text-slate-900">Ertiga</h3>
+              <p class="text-sm text-slate-600">Smooth and versatile family MPV offering flexible seating and comfort for medium-sized groups.</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 pt-1">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> 6 + 1 Seating Capacity</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Rear Cabin AC Cooling</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Smooth Ride Quality</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="openCarBooking('Ertiga')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+              <span>Book via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Car 4: Innova Crysta -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 shadow-md hover:shadow-xl transition flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-gradient-to-b from-blue-50 to-white p-6 border-b-2 border-blue-600 flex flex-col items-center justify-center relative">
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">Premium</span>
+              <svg class="w-36 h-24 text-blue-700" viewBox="0 0 200 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 68L35 35C39 29 45 26 52 26H149C156 26 162 30 165 37L178 62L187 66C190 68 192 71 192 75V82C192 85 189 88 186 88H166" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M12 73V82C12 85 15 88 18 88H36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M68 88H134" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M45 55H160L149 35H55L45 55Z" fill="#DBEAFE" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="88" y1="35" x2="88" y2="55" stroke="currentColor" stroke-width="3.5"/>
+                <line x1="125" y1="35" x2="125" y2="55" stroke="currentColor" stroke-width="3.5"/>
+                <circle cx="52" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="52" cy="88" r="5" fill="#FFFFFF"/>
+                <circle cx="150" cy="88" r="15" fill="#1E3A8A" stroke="#DC2626" stroke-width="4"/>
+                <circle cx="150" cy="88" r="5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="p-5 space-y-3">
+              <h3 class="text-2xl font-extrabold text-slate-900">Innova Crysta</h3>
+              <p class="text-sm text-slate-600">Executive luxury MPV with plush captain seats, superior legroom, and effortless long-distance touring.</p>
+              <ul class="space-y-1.5 text-sm text-slate-700 pt-1">
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> 6 / 7 + 1 Luxury Seating</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Automatic Climate Control</li>
+                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> VIP & Corporate Comfort</li>
+              </ul>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button onclick="openCarBooking('Innova Crysta')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+              <span>Book via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. HOMESTAYS & HOTELS SECTION (NO SPECIFIC HOTEL OR HOMESTAY NAMES) -->
+    <section id="stays" class="bg-blue-50/70 border-y-4 border-blue-600 py-16 px-4">
+      <div class="max-w-7xl mx-auto space-y-10">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="inline-block px-4 py-1 rounded-full bg-white border-2 border-blue-600 text-blue-800 font-bold text-xs uppercase tracking-wider">
+            Accommodation Assistance
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Homestays & Hotels Across Assam</h2>
+          <div class="bg-white border-2 border-blue-600 rounded-xl p-4 shadow-sm">
+            <p class="text-blue-900 font-bold text-base sm:text-lg">
+              📞 To book hotels and homestays, please call our numbers directly or send an inquiry via WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <!-- General Stay Categories (No specific hotel/homestay names) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Category 1: Comfortable Homestays -->
+          <div class="bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-lg flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 border-2 border-blue-600 flex items-center justify-center text-3xl">
+                🏡
+              </div>
+              <h3 class="text-2xl font-extrabold text-slate-900">Comfortable Homestays</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Experience warm Assamese hospitality in peaceful, verified family-friendly homestays across Guwahati and major Assam destinations. Clean rooms, home-cooked local meals on request, and safe parking.
+              </p>
+              <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-700 pt-2">
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Family & Couple Friendly</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Peaceful Locations</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Hygienic & Safe Stays</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Flexible Check-in Support</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t-2 border-blue-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-700">To book homestays, call our numbers:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:9707580541" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-center shadow transition">
+                  📞 Call 9707580541
+                </a>
+                <a href="tel:9402792140" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-center shadow transition">
+                  📞 Call 9402792140
+                </a>
+              </div>
+              <button onclick="openStayBooking('Homestay')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition">
+                💬 Inquire / Book Homestay via WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- Category 2: Premium & Budget Hotels -->
+          <div class="bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-lg flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 border-2 border-blue-600 flex items-center justify-center text-3xl">
+                🏨
+              </div>
+              <h3 class="text-2xl font-extrabold text-slate-900">Premium & Budget Hotels</h3>
+              <p class="text-slate-600 leading-relaxed">
+                From convenient business stays in Guwahati to relaxing leisure hotels across Assam, we arrange customized hotel bookings tailored to your budget, group size, and travel itinerary.
+              </p>
+              <div class="grid grid-cols-2 gap-2 text-sm font-medium text-slate-700 pt-2">
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Budget to Premium Rooms</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> AC & Wi-Fi Amenities</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Solo, Family & Group Rooms</div>
+                <div class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span> Combined Car + Hotel Packages</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t-2 border-blue-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-700">To book hotels, call our numbers:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="tel:9707580541" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-center shadow transition">
+                  📞 Call 9707580541
+                </a>
+                <a href="tel:9402792140" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl text-center shadow transition">
+                  📞 Call 9402792140
+                </a>
+              </div>
+              <button onclick="openStayBooking('Hotel')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow transition">
+                💬 Inquire / Book Hotel via WhatsApp
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PUBLIC PHOTO GALLERY & CUSTOMER REVIEWS (COMPLETELY EMPTY START - NO DEMO CONTENT) -->
+    <section id="community" class="py-16 px-4 max-w-7xl mx-auto space-y-12">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="inline-block px-4 py-1 rounded-full bg-blue-100 border-2 border-blue-600 text-blue-800 font-bold text-xs uppercase tracking-wider">
+          Public Traveller Wall
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Community Photos & Customer Reviews</h2>
+        <p class="text-slate-600">
+          Travelled with Globel Assam? Publish your journey photos and share your honest review with future travellers!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+        <!-- Left Column: Public Photo Upload & Live Gallery -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-lg space-y-6">
+          <div class="border-b-2 border-blue-100 pb-4">
+            <h3 class="text-2xl font-extrabold text-slate-900">📸 Traveller Photo Feed</h3>
+            <p class="text-sm text-slate-600 mt-1">Upload a photo from your trip with Globel Assam to publish it live.</p>
+          </div>
+
+          <!-- Upload Photo Form -->
+          <form id="photoUploadForm" class="space-y-4 bg-blue-50/70 p-4 rounded-xl border-2 border-blue-600">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Your Name *</label>
+              <input type="text" id="photoAuthor" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Photo Caption / Location *</label>
+              <input type="text" id="photoCaption" required placeholder="e.g., Sunset at Brahmaputra Riverfront, Guwahati" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Select Photo *</label>
+              <input type="file" id="photoFile" accept="image/*" required class="w-full text-sm text-slate-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer bg-white p-1.5 rounded-xl border-2 border-blue-600" />
+            </div>
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-5 rounded-xl shadow transition">
+              Publish Photo Now
+            </button>
+          </form>
+
+          <!-- Empty State & Dynamic Photo Feed -->
+          <div id="photoFeedEmpty" class="text-center py-10 px-4 rounded-xl border-2 border-dashed border-blue-400 bg-slate-50">
+            <div class="text-4xl mb-2">📷</div>
+            <p class="font-bold text-slate-800">No traveller photos yet.</p>
+            <p class="text-sm text-slate-500 mt-1">Be the first to share your Globel Assam memory!</p>
+          </div>
+          <div id="photoFeedGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 hidden"></div>
+        </div>
+
+        <!-- Right Column: Public Customer Reviews Form & Live Reviews -->
+        <div class="bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-lg space-y-6">
+          <div class="border-b-2 border-blue-100 pb-4">
+            <h3 class="text-2xl font-extrabold text-slate-900">⭐ Customer Reviews</h3>
+            <p class="text-sm text-slate-600 mt-1">Rate our rental cars, homestay or hotel service and post your review.</p>
+          </div>
+
+          <!-- Submit Review Form -->
+          <form id="reviewSubmitForm" class="space-y-4 bg-blue-50/70 p-4 rounded-xl border-2 border-blue-600">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Your Name *</label>
+              <input type="text" id="reviewAuthor" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Star Rating *</label>
+              <div id="starSelector" class="flex items-center gap-2">
+                <button type="button" data-rating="1" class="star-btn text-2xl text-amber-400 focus:outline-none transition transform hover:scale-110">★</button>
+                <button type="button" data-rating="2" class="star-btn text-2xl text-amber-400 focus:outline-none transition transform hover:scale-110">★</button>
+                <button type="button" data-rating="3" class="star-btn text-2xl text-amber-400 focus:outline-none transition transform hover:scale-110">★</button>
+                <button type="button" data-rating="4" class="star-btn text-2xl text-amber-400 focus:outline-none transition transform hover:scale-110">★</button>
+                <button type="button" data-rating="5" class="star-btn text-2xl text-amber-400 focus:outline-none transition transform hover:scale-110">★</button>
+                <span id="ratingLabel" class="text-xs font-bold text-blue-800 ml-2">(5 / 5 Stars)</span>
+              </div>
+              <input type="hidden" id="reviewRatingValue" value="5" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Your Review *</label>
+              <textarea id="reviewText" rows="3" required placeholder="Tell others about your experience with Globel Assam..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-5 rounded-xl shadow transition">
+              Submit Review
+            </button>
+          </form>
+
+          <!-- Empty State & Dynamic Reviews List -->
+          <div id="reviewsEmpty" class="text-center py-10 px-4 rounded-xl border-2 border-dashed border-blue-400 bg-slate-50">
+            <div class="text-4xl mb-2">💬</div>
+            <p class="font-bold text-slate-800">No reviews yet.</p>
+            <p class="text-sm text-slate-500 mt-1">Share your experience with us!</p>
+          </div>
+          <div id="reviewsList" class="space-y-4 hidden"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. HEADQUARTERS LOCATION & INTERACTIVE MAP -->
+    <section id="location" class="bg-blue-50/70 border-t-4 border-blue-600 py-16 px-4">
+      <div class="max-w-7xl mx-auto space-y-8">
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="inline-block px-4 py-1 rounded-full bg-white border-2 border-blue-600 text-blue-800 font-bold text-xs uppercase tracking-wider">
+            Visit Our Headquarters
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Find Globel Assam in Guwahati</h2>
+          <p class="text-slate-600">
+            Our headquarters is located at <strong>Joypur, Kharghuli, Near Don Bosco Institute, Ramchai Hills, Guwahati, Assam</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Address & Contact Details Card -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border-4 border-blue-600 p-6 sm:p-8 shadow-lg flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 border-2 border-blue-600 flex items-center justify-center text-xl shrink-0">
+                  📍
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Headquarters Address</h3>
+                  <p class="text-slate-700 font-medium mt-1 leading-relaxed">
+                    Globel Assam<br/>
+                    Joypur, Kharghuli, Near Don Bosco Institute,<br/>
+                    Ramchai Hills, Guwahati, Assam
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-xl bg-blue-100 border-2 border-blue-600 flex items-center justify-center text-xl shrink-0">
+                  📞
+                </div>
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900">Booking & Support Numbers</h3>
+                  <div class="mt-1 space-y-1">
+                    <a href="tel:9707580541" class="block text-blue-700 font-bold hover:underline text-lg">+91 9707580541</a>
+                    <a href="tel:9402792140" class="block text-blue-700 font-bold hover:underline text-lg">+91 9402792140</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t-2 border-blue-100">
+              <a href="https://www.google.com/maps/search/?api=1&query=Don+Bosco+Institute+Joypur+Kharghuli+Guwahati+Assam" target="_blank" rel="noopener noreferrer" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-5 rounded-xl shadow transition flex items-center justify-center gap-2">
+                <span>🧭 Get Directions on Google Maps</span>
+              </a>
+              <button onclick="openBookingModal('Headquarters Visit / General Inquiry')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-5 rounded-xl shadow transition">
+                💬 Message on WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map Iframe -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border-4 border-blue-600 overflow-hidden shadow-lg min-h-[340px] sm:min-h-[420px]">
+            <iframe
+              title="Globel Assam Headquarters - Joypur, Kharghuli, Near Don Bosco Institute, Guwahati"
+              src="https://maps.google.com/maps?q=Don%20Bosco%20Institute%20Joypur%20Kharghuli%20Guwahati%20Assam&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[340px] sm:min-h-[420px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-blue-900 text-white border-t-4 border-blue-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 border-2 border-white flex items-center justify-center font-extrabold text-lg">GA</div>
+          <span class="text-2xl font-extrabold tracking-tight">Globel Assam</span>
+        </div>
+        <p class="text-blue-200 text-sm leading-relaxed">
+          Your reliable travel partner for Rental Cars (Dzire, Toyota Innova, Ertiga, Innova Crysta), Homestays, and Hotels across Assam.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-lg font-bold text-white border-b-2 border-blue-700 pb-2">Headquarters Address</h4>
+        <p class="text-blue-200 text-sm leading-relaxed">
+          Joypur, Kharghuli, Near Don Bosco Institute,<br/>
+          Ramchai Hills, Guwahati, Assam
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-lg font-bold text-white border-b-2 border-blue-700 pb-2">Direct Call & WhatsApp</h4>
+        <div class="flex flex-col gap-2.5">
+          <a href="tel:9707580541" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow transition">
+            📞 Call: 9707580541
+          </a>
+          <a href="tel:9402792140" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow transition">
+            📞 Call: 9402792140
+          </a>
+          <a href="https://wa.me/919707580541?text=Hello%20Globel%20Assam%2C%20I%20would%20like%20to%20inquire%20about%20a%20booking." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow transition">
+            💬 WhatsApp: 9707580541
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="bg-blue-950 text-blue-300 text-xs text-center py-4 px-4 border-t border-blue-800">
+      © <span id="currentYear"></span> Globel Assam. All Rights Reserved. | Joypur, Kharghuli, Guwahati, Assam.
+    </div>
+  </footer>
+
+  <!-- WHATSAPP BOOKING MODAL (Supports Cars, Homestays, Hotels) -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-4 border-blue-600 max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="bg-blue-700 text-white px-6 py-4 flex items-center justify-between border-b-4 border-blue-800">
+        <div>
+          <span class="text-xs uppercase font-bold text-blue-200">Direct WhatsApp Dispatch</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold">Book with Globel Assam</h3>
+        </div>
+        <button onclick="closeBookingModal()" aria-label="Close modal" class="w-9 h-9 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <form id="whatsappBookingForm" class="p-6 space-y-4">
+        <!-- Service Category Selector -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-1">Booking Type *</label>
+          <select id="bookingCategory" onchange="toggleBookingFields()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white font-semibold text-slate-800 focus:outline-none">
+            <option value="Car Rental">Rental Car</option>
+            <option value="Homestay">Homestay</option>
+            <option value="Hotel">Hotel</option>
+          </select>
+        </div>
+
+        <!-- Customer Name & Phone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1">Your Name *</label>
+            <input type="text" id="custName" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1">Your Phone Number *</label>
+            <input type="tel" id="custPhone" required placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Car-Specific Fields -->
+        <div id="carFields" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1">Select Car *</label>
+            <select id="selectedCar" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 bg-white font-semibold text-slate-800 focus:outline-none">
+              <option value="Dzire">Dzire</option>
+              <option value="Toyota Innova">Toyota Innova</option>
+              <option value="Ertiga">Ertiga</option>
+              <option value="Innova Crysta">Innova Crysta</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Pickup Location *</label>
+              <input type="text" id="pickupLocation" placeholder="e.g., Guwahati Airport / Station" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Pickup Date *</label>
+              <input type="date" id="pickupDate" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-1">Drop Location / Trip Duration *</label>
+            <input type="text" id="dropDuration" placeholder="e.g., Shillong 3 Days / Local Full Day" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Stay-Specific Fields (Homestay / Hotel) -->
+        <div id="stayFields" class="space-y-4 hidden">
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-600 text-xs text-blue-900 font-semibold">
+            Note: For immediate confirmation on Homestays & Hotels, you can also call 9707580541 or 9402792140 directly.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Check-in Date *</label>
+              <input type="date" id="checkInDate" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Check-out Date *</label>
+              <input type="date" id="checkOutDate" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Number of Guests *</label>
+              <input type="number" id="guestCount" min="1" value="2" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-800 mb-1">Preferred Area / City</label>
+              <input type="text" id="stayArea" placeholder="e.g., Guwahati / Kaziranga" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Notes -->
+        <div>
+          <label class="block text-sm font-bold text-slate-800 mb-1">Additional Notes (Optional)</label>
+          <textarea id="bookingNotes" rows="2" placeholder="Any special requests..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-600 text-sm focus:outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-lg transition text-base flex items-center justify-center gap-2">
+          <span>Send Booking Details to WhatsApp →</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden bg-blue-900 text-white border-2 border-blue-400 px-5 py-3 rounded-xl shadow-2xl text-sm font-semibold"></div>
+
+  <!-- 6. AMAZON-STYLE AI CUSTOMER SUPPORT CHATBOT ("Globel Assam Assistant") -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Floating Red Chat Toggle Button -->
+    <button id="chatToggleBtn" onclick="toggleChatWidget()" aria-label="Open Globel Assam AI Assistant" class="chat-fab-pulse bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-3.5 rounded-full shadow-2xl border-2 border-white flex items-center gap-2.5 transition transform hover:scale-105">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+      <span class="hidden sm:inline text-sm">Ask Globel Assam AI</span>
+    </button>
+
+    <!-- Amazon-Style Chat Window -->
+    <div id="chatWindow" class="hidden fixed bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-2xl border-4 border-blue-600 shadow-2xl overflow-hidden flex flex-col max-h-[78vh]">
+      <!-- Amazon-inspired Dark-Blue Customer Service Header -->
+      <div class="bg-blue-800 text-white px-4 py-3.5 flex items-center justify-between border-b-2 border-blue-900">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white text-blue-800 font-extrabold flex items-center justify-center text-sm border-2 border-red-500">
+            AI
+          </div>
+          <div>
+            <h4 class="font-extrabold text-sm leading-tight">Globel Assam Assistant</h4>
+            <span class="text-[11px] text-blue-200 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span> Online • Instant Travel Help
+            </span>
+          </div>
+        </div>
+        <button onclick="toggleChatWidget()" aria-label="Close Chat" class="w-8 h-8 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-sm flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Chat Message History -->
+      <div id="chatMessages" class="p-4 space-y-3 overflow-y-auto chat-scroll bg-slate-50 flex-grow min-h-[240px] max-h-[340px]">
+        <!-- Initial Amazon-Style Greeting -->
+        <div class="flex items-start gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">GA</div>
+          <div class="bg-white border-2 border-blue-200 rounded-2xl rounded-tl-none p-3 text-xs sm:text-sm text-slate-800 shadow-sm space-y-1.5">
+            <p class="font-bold text-blue-800">Hello! Welcome to Globel Assam 👋</p>
+            <p>I'm your 24/7 travel assistant. Ask me anything about our rental cars, homestays & hotels, headquarters location, or WhatsApp bookings!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick-Reply Suggestion Chips -->
+      <div class="px-3 py-2 bg-blue-50 border-t border-blue-200 flex gap-1.5 overflow-x-auto">
+        <button onclick="sendQuickPrompt('Available Cars?')" class="shrink-0 text-xs font-bold px-2.5 py-1.5 rounded-full bg-white border border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white transition">
+          Available Cars?
+        </button>
+        <button onclick="sendQuickPrompt('How to book Homestay/Hotel?')" class="shrink-0 text-xs font-bold px-2.5 py-1.5 rounded-full bg-white border border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white transition">
+          Homestay/Hotel Booking
+        </button>
+        <button onclick="sendQuickPrompt('Headquarters Location')" class="shrink-0 text-xs font-bold px-2.5 py-1.5 rounded-full bg-white border border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white transition">
+          HQ Location
+        </button>
+        <button onclick="sendQuickPrompt('Contact Numbers')" class="shrink-0 text-xs font-bold px-2.5 py-1.5 rounded-full bg-white border border-blue-600 text-blue-700 hover:bg-blue-600 hover:text-white transition">
+          Contact Numbers
+        </button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <form id="chatForm" class="p-2.5 bg-white border-t-2 border-blue-600 flex items-center gap-2">
+        <input type="text" id="chatInput" placeholder="Type your question here..." autocomplete="off" class="flex-grow px-3 py-2 rounded-xl border-2 border-blue-600 text-sm focus:outline-none" />
+        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow transition shrink-0">
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Non-blocking toast helper (replaces alert)
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // Mobile Menu Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // ==========================================
+    // WHATSAPP BOOKING MODAL LOGIC
+    // ==========================================
+    const WHATSAPP_NUMBER = '919707580541';
+
+    function openBookingModal(defaultType) {
+      const modal = document.getElementById('bookingModal');
+      const categorySelect = document.getElementById('bookingCategory');
+      if (defaultType === 'Homestay' || defaultType === 'Hotel') {
+        categorySelect.value = defaultType;
+      } else {
+        categorySelect.value = 'Car Rental';
+      }
+      toggleBookingFields();
+      modal.classList.remove('hidden');
+    }
+
+    function openCarBooking(carName) {
+      document.getElementById('bookingCategory').value = 'Car Rental';
+      document.getElementById('selectedCar').value = carName;
+      toggleBookingFields();
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function openStayBooking(stayType) {
+      document.getElementById('bookingCategory').value = stayType;
+      toggleBookingFields();
+      document.getElementById('bookingModal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+    }
+
+    function toggleBookingFields() {
+      const category = document.getElementById('bookingCategory').value;
+      const carFields = document.getElementById('carFields');
+      const stayFields = document.getElementById('stayFields');
+      const modalTitle = document.getElementById('modalTitle');
+
+      if (category === 'Car Rental') {
+        carFields.classList.remove('hidden');
+        stayFields.classList.add('hidden');
+        modalTitle.textContent = 'Book Rental Car via WhatsApp';
+      } else {
+        carFields.classList.add('hidden');
+        stayFields.classList.remove('hidden');
+        modalTitle.textContent = `Book ${category} via WhatsApp`;
+      }
+    }
+
+    document.getElementById('whatsappBookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const category = document.getElementById('bookingCategory').value;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const notes = document.getElementById('bookingNotes').value.trim();
+
+      let messageLines = [
+        `*New Booking Request - Globel Assam*`,
+        `• *Service:* ${category}`,
+        `• *Customer Name:* ${name}`,
+        `• *Phone:* ${phone}`
+      ];
+
+      if (category === 'Car Rental') {
+        const car = document.getElementById('selectedCar').value;
+        const pickup = document.getElementById('pickupLocation').value.trim() || 'Not specified';
+        const date = document.getElementById('pickupDate').value || 'Not specified';
+        const duration = document.getElementById('dropDuration').value.trim() || 'Not specified';
+
+        messageLines.push(
+          `• *Selected Car:* ${car}`,
+          `• *Pickup Location:* ${pickup}`,
+          `• *Pickup Date:* ${date}`,
+          `• *Drop / Duration:* ${duration}`
+        );
+      } else {
+        const checkIn = document.getElementById('checkInDate').value || 'Not specified';
+        const checkOut = document.getElementById('checkOutDate').value || 'Not specified';
+        const guests = document.getElementById('guestCount').value || '2';
+        const area = document.getElementById('stayArea').value.trim() || 'Assam';
+
+        messageLines.push(
+          `• *Stay Type:* ${category}`,
+          `• *Check-in Date:* ${checkIn}`,
+          `• *Check-out Date:* ${checkOut}`,
+          `• *Guests:* ${guests}`,
+          `• *Preferred Location:* ${area}`
+        );
+      }
+
+      if (notes) {
+        messageLines.push(`• *Notes:* ${notes}`);
+      }
+
+      const encodedText = encodeURIComponent(messageLines.join('\n'));
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      closeBookingModal();
+      showToast('Redirecting to WhatsApp with your booking details...');
+    });
+
+    // ==========================================
+    // PUBLIC PHOTO GALLERY (EMPTY START, LIVE UPLOAD)
+    // ==========================================
+    const photoUploadForm = document.getElementById('photoUploadForm');
+    const photoFeedEmpty = document.getElementById('photoFeedEmpty');
+    const photoFeedGrid = document.getElementById('photoFeedGrid');
+
+    photoUploadForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const author = document.getElementById('photoAuthor').value.trim();
+      const caption = document.getElementById('photoCaption').value.trim();
+      const fileInput = document.getElementById('photoFile');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showToast('Please select an image file to publish.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const imgSrc = event.target.result;
+        const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+        photoFeedEmpty.classList.add('hidden');
+        photoFeedGrid.classList.remove('hidden');
+
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border-2 border-blue-600 overflow-hidden bg-white shadow-sm flex flex-col';
+        card.innerHTML = `
+          <img src="${imgSrc}" alt="${escapeHtml(caption)}" class="w-full h-44 object-cover border-b-2 border-blue-600" />
+          <div class="p-3 space-y-1">
+            <p class="text-sm font-bold text-slate-900">${escapeHtml(caption)}</p>
+            <div class="flex justify-between items-center text-xs text-slate-500">
+              <span class="font-semibold text-blue-700">By ${escapeHtml(author)}</span>
+              <span>${dateStr}</span>
+            </div>
+          </div>
+        `;
+        photoFeedGrid.prepend(card);
+        photoUploadForm.reset();
+        showToast('Your photo has been published to the community gallery!');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // PUBLIC REVIEWS (EMPTY START, LIVE SUBMISSION)
+    // ==========================================
+    const starBtns = document.querySelectorAll('.star-btn');
+    const reviewRatingValue = document.getElementById('reviewRatingValue');
+    const ratingLabel = document.getElementById('ratingLabel');
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = parseInt(btn.getAttribute('data-rating'), 10);
+        reviewRatingValue.value = selected;
+        ratingLabel.textContent = `(${selected} / 5 Stars)`;
+        starBtns.forEach(b => {
+          const val = parseInt(b.getAttribute('data-rating'), 10);
+          b.classList.toggle('text-amber-400', val <= selected);
+          b.classList.toggle('text-slate-300', val > selected);
+        });
+      });
+    });
+
+    const reviewSubmitForm = document.getElementById('reviewSubmitForm');
+    const reviewsEmpty = document.getElementById('reviewsEmpty');
+    const reviewsList = document.getElementById('reviewsList');
+
+    reviewSubmitForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const author = document.getElementById('reviewAuthor').value.trim();
+      const rating = parseInt(reviewRatingValue.value, 10) || 5;
+      const text = document.getElementById('reviewText').value.trim();
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const starsHtml = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+      reviewsEmpty.classList.add('hidden');
+      reviewsList.classList.remove('hidden');
+
+      const item = document.createElement('div');
+      item.className = 'p-4 rounded-xl border-2 border-blue-600 bg-slate-50 space-y-1.5 shadow-sm';
+      item.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-900 text-sm">${escapeHtml(author)}</span>
+          <span class="text-amber-500 font-bold text-sm tracking-wide">${starsHtml}</span>
+        </div>
+        <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(text)}</p>
+        <span class="block text-[11px] text-slate-400">${dateStr}</span>
+      `;
+      reviewsList.prepend(item);
+      reviewSubmitForm.reset();
+      reviewRatingValue.value = '5';
+      ratingLabel.textContent = '(5 / 5 Stars)';
+      starBtns.forEach(b => {
+        b.classList.add('text-amber-400');
+        b.classList.remove('text-slate-300');
+      });
+      showToast('Thank you! Your review is now live.');
+    });
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // ==========================================
+    // AMAZON-STYLE AI CUSTOMER SUPPORT CHATBOT
+    // ==========================================
+    const chatWindow = document.getElementById('chatWindow');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+
+    function toggleChatWidget() {
+      chatWindow.classList.toggle('hidden');
+      if (!chatWindow.classList.contains('hidden')) {
+        chatInput.focus();
+      }
+    }
+
+    function sendQuickPrompt(question) {
+      chatInput.value = question;
+      handleUserChat(question);
+      chatInput.value = '';
+    }
+
+    chatForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const q = chatInput.value.trim();
+      if (!q) return;
+      chatInput.value = '';
+      handleUserChat(q);
+    });
+
+    function appendChatBubble(sender, htmlText) {
+      const wrapper = document.createElement('div');
+      if (sender === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="bg-blue-700 text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs sm:text-sm max-w-[82%] shadow">
+            ${escapeHtml(htmlText)}
+          </div>
+        `;
+      } else {
+        wrapper.className = 'flex items-start gap-2';
+        wrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-blue-700 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">GA</div>
+          <div class="bg-white border-2 border-blue-200 rounded-2xl rounded-tl-none p-3 text-xs sm:text-sm text-slate-800 max-w-[85%] shadow-sm space-y-1.5">
+            ${htmlText}
+          </div>
+        `;
+      }
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return wrapper;
+    }
+
+    function getFallbackRuleResponse(query) {
+      const q = query.toLowerCase();
+      if (q.includes('car') || q.includes('fleet') || q.includes('dzire') || q.includes('innova') || q.includes('ertiga') || q.includes('crysta') || q.includes('vehicle')) {
+        return `
+          <p class="font-bold text-blue-800">🚗 Available Rental Cars at Globel Assam:</p>
+          <ul class="list-disc pl-4 space-y-0.5">
+            <li><strong>Dzire</strong> (4+1 Sedan)</li>
+            <li><strong>Toyota Innova</strong> (6/7+1 MUV)</li>
+            <li><strong>Ertiga</strong> (6+1 Family MUV)</li>
+            <li><strong>Innova Crysta</strong> (6/7+1 Luxury MPV)</li>
+          </ul>
+          <p>Click <strong>"Book via WhatsApp"</strong> on any car card to send your pickup date and route directly to us!</p>
+        `;
+      }
+      if (q.includes('homestay') || q.includes('hotel') || q.includes('stay') || q.includes('room')) {
+        return `
+          <p class="font-bold text-blue-800">🏡 Homestays & Hotels Booking:</p>
+          <p>We arrange verified <strong>Homestays</strong> and <strong>Hotels</strong> across Assam. To book hotels and homestays, please call our numbers directly:</p>
+          <p class="font-bold text-red-600">📞 9707580541 / 9402792140</p>
+          <p>Or use the <strong>Inquire / Book via WhatsApp</strong> button in the Stays section.</p>
+        `;
+      }
+      if (q.includes('location') || q.includes('address') || q.includes('where') || q.includes('hq') || q.includes('headquarter') || q.includes('map')) {
+        return `
+          <p class="font-bold text-blue-800">📍 Headquarters Address:</p>
+          <p><strong>Joypur, Kharghuli, Near Don Bosco Institute, Ramchai Hills, Guwahati, Assam.</strong></p>
+          <p>You can view our exact pin on the map in the Location & Contact section above.</p>
+        `;
+      }
+      if (q.includes('contact') || q.includes('phone') || q.includes('number') || q.includes('call') || q.includes('whatsapp')) {
+        return `
+          <p class="font-bold text-blue-800">📞 Contact & WhatsApp Numbers:</p>
+          <p>• Primary / WhatsApp: <a href="tel:9707580541" class="text-red-600 font-bold underline">9707580541</a></p>
+          <p>• Secondary Desk: <a href="tel:9402792140" class="text-red-600 font-bold underline">9402792140</a></p>
+        `;
+      }
+      return `
+        <p class="font-bold text-blue-800">Globel Assam Support</p>
+        <p>We offer <strong>Rental Cars</strong> (Dzire, Toyota Innova, Ertiga, Innova Crysta), <strong>Homestays</strong>, and <strong>Hotels</strong> from our HQ at <em>Joypur, Kharghuli, Near Don Bosco Institute, Guwahati</em>.</p>
+        <p>Call us anytime at <strong>9707580541</strong> or <strong>9402792140</strong> for instant assistance!</p>
+      `;
+    }
+
+    async function handleUserChat(userQuery) {
+      appendChatBubble('user', userQuery);
+
+      const typingEl = appendChatBubble('bot', '<span class="text-slate-400 italic">Typing...</span>');
+
+      const systemPrompt = `You are "Globel Assam Assistant", a friendly, helpful Amazon-style customer support chatbot for Globel Assam in Guwahati, Assam.
+STRICT FACTS YOU MUST FOLLOW:
+1. Business Name: Globel Assam.
+2. Services: Rental Cars, Homestays, and Hotels.
+3. Rental Cars Fleet (ONLY THESE 4 CARS - NEVER mention Swift Dzire): Dzire, Toyota Innova, Ertiga, Innova Crysta.
+4. Homestays & Hotels Rule: Never invent or list specific hotel or homestay names. Explain that to book hotels and homestays, customers should call 9707580541 or 9402792140 directly, or send their check-in/check-out details via WhatsApp.
+5. Headquarters Address: Joypur, Kharghuli, Near Don Bosco Institute, Ramchai Hills, Guwahati, Assam.
+6. Contact Numbers: 9707580541 and 9402792140.
+7. Bookings: Customers can send Car, Homestay, or Hotel booking details directly to WhatsApp using the website's booking form.
+Keep answers concise, polite, and easy to read (2-4 short sentences).`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      let replyHtml = null;
+      const delays = [1000, 2000];
+
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('API unavailable');
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) {
+            replyHtml = `<p>${escapeHtml(text).replace(/\n/g, '<br/>')}</p>`;
+            break;
+          }
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          }
+        }
+      }
+
+      typingEl.remove();
+      if (!replyHtml) {
+        replyHtml = getFallbackRuleResponse(userQuery);
+      }
+      appendChatBubble('bot', replyHtml);
+    }
+  </script>
+</body>
+</html>
